@@ -64,6 +64,12 @@ test('invite text uses the same corrected time as the image', () => {
   assert.match(t, /21 Nov, 6:30 AM IST/);
   assert.match(t, /20 Nov, 8:00 PM EST/);
 });
+test('invite Zoom link is one-click (passcode in ?pwd=) unless Zoom\'s own link is given', () => {
+  const f = { zoom: { id: '996 959 8014', pass: '202022' } };
+  assert.match(buildInvite(f), /Zoom: https:\/\/zoom\.us\/j\/9969598014\?pwd=202022\n/);
+  assert.match(buildInvite(f, { zoomLink: 'https://us02web.zoom.us/j/1?pwd=abc' }), /Zoom: https:\/\/us02web\.zoom\.us\/j\/1\?pwd=abc\n/);
+  assert.match(buildInvite({ zoom: { id: '9969598014', pass: '' } }), /Zoom: https:\/\/zoom\.us\/j\/9969598014\n/);
+});
 test('odd casing is tidied, normal mixed case is kept', () => {
   assert.equal(invCase('Prayer meetinG'), 'Prayer Meeting');
   assert.equal(invCase('DR MANJULA CHARAN'), 'Dr Manjula Charan');

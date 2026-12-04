@@ -749,7 +749,7 @@ function buildInvite(s, opt) {
   var z = invSec(s, 'zoom');
   if (z.show !== false) {
     var digits = String(z.id == null ? '' : z.id).replace(/\D/g, ''), pass = invStr(z.pass, '');
-    var link = /^https:\/\/\S+$/.test(String(opt.zoomLink || '').trim()) ? String(opt.zoomLink).trim() : (digits.length >= 9 ? 'https://zoom.us/j/' + digits : '');
+    var link = /^https:\/\/\S+$/.test(String(opt.zoomLink || '').trim()) ? String(opt.zoomLink).trim() : (digits.length >= 9 ? 'https://zoom.us/j/' + digits + (pass ? '?pwd=' + encodeURIComponent(pass) : '') : '');   // one-click link: passcode in ?pwd=
     var zl = [];
     if (link || digits) zl.push('\u{1F4BB} Zoom' + (link ? ': ' + link : ''));
     var idp = [];
@@ -2029,7 +2029,7 @@ function inviteDlg(){
   var dlg=document.createElement('dialog');dlg.className='aid';dlg.style.width='min(580px,94vw)';
   dlg.innerHTML='<form method="dialog" id="invF"><h2>Invite text for WhatsApp</h2>'
    +'<p class="nt">Made from this flyer, so the words and the picture always match. Change anything you like.</p>'
-   +'<label><span>Zoom link (optional). Paste the invite link from Zoom if you have one; otherwise a plain link is made from the meeting ID.</span><input id="invZ" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://zoom.us/j/..."></label>'
+   +'<label><span>Zoom link (optional). Paste the invite link from Zoom if you have one; otherwise a one-click link is made from the meeting ID and passcode.</span><input id="invZ" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://zoom.us/j/..."></label>'
    +'<label><span>Message</span><textarea id="invT" rows="13"></textarea></label>'
    +'<div class="acts" style="justify-content:flex-start;margin-bottom:12px"><button type="button" class="btn" id="invK">Copy text</button><button type="button" class="btn" id="invR">Rebuild</button><button type="button" class="btn" id="invW">WhatsApp (text only)</button></div>'
    +'<div class="invpic"><div class="invh">Send the picture together with this text</div>'
