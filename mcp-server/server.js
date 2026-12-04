@@ -133,7 +133,7 @@ function makeServer() {
     title: 'WhatsApp invitation text',
     description: 'Write the WhatsApp invitation message (emoji text with speakers, India and US times, Zoom and YouTube) from the flyer, so the text always matches the image. By default it uses the live flyer open in the studio, hand edits included; give "week" to use a week of the last plan_schedule instead.',
     inputSchema: { week: z.number().int().min(1).max(5).optional().describe('week of the plan; leave out to use the live flyer'), ...planOpt,
-      zoom_link: z.string().url().max(300).optional().describe("Zoom's own invite link, if you have it; otherwise a plain link is made from the meeting ID"),
+      zoom_link: z.string().url().max(300).optional().describe("Zoom's own invite link, if you have it; otherwise a one-click link is made from the meeting ID and passcode"),
       closing: z.string().max(120).optional().describe('last line; default "Come and be Blessed!"; empty string for none') },
   }, async ({ week, plan_id, zoom_link, closing }) => {
     try {

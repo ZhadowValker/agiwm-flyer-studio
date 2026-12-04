@@ -87,7 +87,7 @@ function buildInvite(s, opt) {
   var z = invSec(s, 'zoom');
   if (z.show !== false) {
     var digits = String(z.id == null ? '' : z.id).replace(/\D/g, ''), pass = invStr(z.pass, '');
-    var link = /^https:\/\/\S+$/.test(String(opt.zoomLink || '').trim()) ? String(opt.zoomLink).trim() : (digits.length >= 9 ? 'https://zoom.us/j/' + digits : '');
+    var link = /^https:\/\/\S+$/.test(String(opt.zoomLink || '').trim()) ? String(opt.zoomLink).trim() : (digits.length >= 9 ? 'https://zoom.us/j/' + digits + (pass ? '?pwd=' + encodeURIComponent(pass) : '') : '');   // one-click link: passcode in ?pwd=
     var zl = [];
     if (link || digits) zl.push('\u{1F4BB} Zoom' + (link ? ': ' + link : ''));
     var idp = [];
